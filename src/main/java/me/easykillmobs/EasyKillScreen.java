@@ -1,3 +1,4 @@
+
 package me.easykillmobs;
 
 import net.minecraft.client.gui.screen.Screen;
@@ -20,6 +21,7 @@ public class EasyKillScreen extends Screen {
         int center = width / 2;
         int y = 45;
 
+        // Auto Aim
         addDrawableChild(
                 ButtonWidget.builder(
                         toggleText("Auto Aim",
@@ -40,6 +42,7 @@ public class EasyKillScreen extends Screen {
 
         y += 27;
 
+        // Auto Attack
         addDrawableChild(
                 ButtonWidget.builder(
                         toggleText("Auto Attack",
@@ -60,6 +63,7 @@ public class EasyKillScreen extends Screen {
 
         y += 27;
 
+        // Auto Firework
         addDrawableChild(
                 ButtonWidget.builder(
                         toggleText("Auto Firework",
@@ -80,6 +84,7 @@ public class EasyKillScreen extends Screen {
 
         y += 35;
 
+        // Target name
         targetField = new TextFieldWidget(
                 textRenderer,
                 center - 100,
@@ -90,6 +95,7 @@ public class EasyKillScreen extends Screen {
         );
 
         targetField.setMaxLength(32);
+
         targetField.setText(
                 EasyKillmobsClient.config.targetName
         );
@@ -102,6 +108,7 @@ public class EasyKillScreen extends Screen {
 
         y += 30;
 
+        // Target Players
         addDrawableChild(
                 ButtonWidget.builder(
                         Text.literal("Target Players: " +
@@ -124,6 +131,7 @@ public class EasyKillScreen extends Screen {
 
         y += 25;
 
+        // Target Mobs
         addDrawableChild(
                 ButtonWidget.builder(
                         Text.literal("Target Mobs: " +
@@ -146,6 +154,7 @@ public class EasyKillScreen extends Screen {
 
         y += 30;
 
+        // Save Settings
         addDrawableChild(
                 ButtonWidget.builder(
                         Text.literal("Save Settings"),
@@ -155,6 +164,7 @@ public class EasyKillScreen extends Screen {
 
         y += 27;
 
+        // Close
         addDrawableChild(
                 ButtonWidget.builder(
                         Text.literal("Close"),
@@ -170,7 +180,6 @@ public class EasyKillScreen extends Screen {
     }
 
     private void saveSettings() {
-
         EasyKillmobsClient.config.targetName =
                 targetField.getText().trim();
 
@@ -191,11 +200,12 @@ public class EasyKillScreen extends Screen {
             float delta
     ) {
 
-        renderBackground(context, mouseX, mouseY, delta);
+        // Fixed for Minecraft 1.20.1
+        renderBackground(context);
 
         context.drawCenteredTextWithShadow(
                 textRenderer,
-                "EasyKillmobs",
+                Text.literal("EasyKillmobs"),
                 width / 2,
                 20,
                 0xFFD83B
@@ -203,7 +213,7 @@ public class EasyKillScreen extends Screen {
 
         context.drawCenteredTextWithShadow(
                 textRenderer,
-                "Target name (empty = chasing mobs)",
+                Text.literal("Target name (empty = chasing mobs)"),
                 width / 2,
                 targetField.getY() - 12,
                 0xFFFFFF
