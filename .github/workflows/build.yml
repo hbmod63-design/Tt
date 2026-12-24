@@ -21,14 +21,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Gradle
+      - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.6'
 
       - name: Build Fabric Mod
-        run: chmod +x gradlew && ./gradlew build
+        run: gradle build
 
       - name: Upload EasyKillmobs JAR
         uses: actions/upload-artifact@v4
         with:
           name: EasyKillmobs-1.20.1
           path: build/libs/*.jar
+          if-no-files-found: error
